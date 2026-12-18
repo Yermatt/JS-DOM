@@ -10,7 +10,7 @@ btnLeft.addEventListener("click", slideLeft)
 btnRight.addEventListener("click", slideRight)
 
 // 3. Ecrire les fonctions de rappel (callback)
-let divSelection = document.querySelectorAll("div div")
+let divSelection = document.querySelectorAll(".slide")
 console.log(divSelection)
 let i = 0;
 // let dataset = parseFloat(divSelection[i].dataset.index)
@@ -59,5 +59,12 @@ function slideLeft() {
         divSelection[i-1].classList.add("active")
         i--
     }
+}
+
+function rotate(from, to){
+    divSelection[from].classList.remove("active")
+    divSelection[from].classList.add("hidden")
+    divSelection[to].classList.remove("hidden")
+    divSelection[to].classList.add("active")
 }
 
